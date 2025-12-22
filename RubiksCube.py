@@ -147,4 +147,51 @@ def move(self, notation):
             self.solution_moves.pop()
             self.solution_moves.pop()
             self.solution_moves.append("B'")
+            
+def is_solved(self):
+    for face in self.faces.values():
+        if len(set(face)) != 1:
+            return False
+    return True
+
+def do_algorithm(self, alg):
+    for m in alg.split():
+        self.move(m)
+
+def solve_white_cross(self):
+    print("\n=== STEP 1: WHITE CROSS ===")
     
+    edge_positions = [
+        (('U', 1), ('B', 1)), 
+        (('U', 3), ('L', 1)),  
+        (('U', 5), ('R', 1)),  
+        (('U', 7), ('F', 1)),  
+    ]
+    
+    target_colors = [
+        ('W', 'O'),  
+        ('W', 'B'),  
+        ('W', 'G'),  
+        ('W', 'R'),  
+    ]
+    
+    for target_idx, (pos1, pos2) in enumerate(edge_positions):
+        target_c1, target_c2 = target_colors[target_idx]
+        
+        if self.faces[pos1[0]][pos1[1]] == target_c1 and self.faces[pos2[0]][pos2[1]] == target_c2:
+            continue
+        
+        found = False
+        for _ in range(4):
+            if self.faces[pos1[0]][pos1[1]] == target_c1 and self.faces[pos2[0]][pos2[1]] == target_c2:
+                found = True
+                break
+            self.move('U')
+        
+        if not found:
+            for _ in range(4):
+                if self.faces['D'][1] == 'W' or self.faces['F'][7] == 'W':
+                    self.do_algorithm("F F")
+                self.move('D')
+    
+    print("White cross complete")
