@@ -4,4 +4,4 @@ Enter your scrambled cube in and easy to follow text based format, and get step 
 
 
 
-Man the no. of algorithms is gonna kill me, figuring out the maths for evry piece is so fucked up aahhhhhhh
+Man the no. of algorithms is gonna kill me, figuring out the maths for every piece is so fucked up aahhhhhhh
